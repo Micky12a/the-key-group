@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #28a060;      /* vert du logo */
+  --color-brand-600: #17794a;  /* texte, boutons (contraste AA sur blanc) */
+  --color-brand-700: #0f5c37;
+  --color-deep: #0b3a24;       /* fonds sombres */
+  --color-leaf: #48c880;       /* vert clair du logo */
+  --color-brand-50: #edf7f1;
+  --color-brand-100: #d7eee0;
+  --color-ink: #14241b;
+  --color-muted: #51675b;
+  --color-line: #dbe4de;
+  --color-paper: #f4f7f5;
+  --color-alert: #b4400c;
+  --color-alert-50: #fff0e6;
+  --color-slate-tag: #3d4c5e;
+  --font-sans: "Inter Variable", system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-display: "Outfit Variable", "Inter Variable", system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html:lang(zh-Hans) body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; letter-spacing: 0.01em; }
+html:lang(zh-Hans) .font-display { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+::selection { background: var(--color-brand-100); }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-4 md:px-6; }
+  .font-display { font-family: var(--font-display); }
+
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-semibold leading-tight transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-ghost { @apply border border-line bg-white text-ink hover:border-brand-600 hover:text-brand-600; }
+  .btn-light { @apply bg-white text-deep hover:bg-brand-50; }
+  .btn-outline-light { @apply border border-white/40 text-white hover:bg-white/10; }
+  .btn-sm { @apply min-h-9 px-3 text-sm; }
+
+  .tag { @apply inline-flex items-center rounded-[3px] border px-1.5 py-0.5 text-[11.5px] font-semibold leading-tight; }
+  .tag-stock { @apply border-brand-100 bg-brand-50 text-brand-700; }
+  .tag-arrival { @apply border-[#f6d2bb] bg-alert-50 text-alert; }
+  .tag-request { @apply border-[#d5dde6] bg-[#eef2f6] text-slate-tag; }
+  .tag-new { @apply border-ink bg-ink text-white; }
+  .tag-plain { @apply border-line bg-white text-muted; }
+
+  .field { @apply block w-full rounded-md border border-line bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-[#8aa093] focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand/25; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+
+  /* Titre de bloc : filet gris avec segment de couleur, comme sur les sites institutionnels chinois */
+  .sec-head { @apply mb-5 flex items-end justify-between gap-4 border-b border-line; }
+  .sec-head h2 { @apply relative -mb-px border-b-[3px] border-brand pb-2.5 font-display text-xl font-semibold tracking-tight text-ink md:text-2xl; }
+  .sec-more { @apply mb-2.5 shrink-0 text-sm font-medium text-muted hover:text-brand-600; }
+
+  .prose-kg { @apply max-w-[68ch] text-[15.5px] leading-7 text-ink; }
+  .prose-kg h2 { @apply mb-2 mt-8 font-display text-lg font-semibold text-deep; }
+  .prose-kg p { @apply mb-3; }
+  .prose-kg ul { @apply mb-3 list-disc pl-5; }
+  .prose-kg li { @apply mb-1; }
+
+  .skeleton { @apply rounded bg-[linear-gradient(90deg,#e8eeea_25%,#f3f6f4_50%,#e8eeea_75%)] bg-[length:200%_100%] animate-[shimmer_1.4s_infinite]; }
+}
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.ticker-track { animation: ticker 38s linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .ticker-track { animation: none; }
+}
